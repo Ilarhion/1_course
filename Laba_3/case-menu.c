@@ -1,4 +1,4 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <conio.h>
@@ -29,19 +29,19 @@ int valid_endptr(const char* buffer, const char* endptr){
     return *endptr == '\0';
 }
 
-double vvodDouble(const char* text) {//Функция ввода и проверки вещественного числа
-    char buffer[101];
-    char* endptr;
+double vvodDouble() {//Функция ввода и проверки вещественного числа
+    char buffer[101];//Буфер для вводимой пользователем строки
+    char* endptr;//Указатель на символьный тип
+	int k;//Переменная для кода проверки правильности введенных данных
     while (1) {
-        printf("%s", text);
 
-        fgets(buffer, sizeof(buffer), stdin);
-        double val = strtod(buffer, &endptr);
-        if(!valid_endptr(buffer,endptr) || val>100000){
+        fgets(buffer, sizeof(buffer), stdin);//получаем строку
+        double val = strtod(buffer, &endptr);//преобразуем строку в число вещественного типа
+		k=valid_endptr(buffer,endptr);//Проверяем, положение указателя
+        if(!k || val>100000 || val<-100000){//Проверяем правильность ввода
             printf("Error! Invalid input!\n");
         }
-        else { return val; 
-        }
+        else { return val; }
     }
 }
 void Task() //Вывод задания
@@ -63,8 +63,8 @@ void SetLimits(double* x,double* y) //Установка пределов инт
     printf("!--> Please enter numbers(a,b) < 10^5 <--!\n");
     printf("Set the limits of integration (a < b):\n");
     do {
-            *x = vvodDouble("<- Enter the lower limit: ");
-            *y = vvodDouble("-> Enter the upper limit: ");
+            *x = vvodDouble();
+            *y = vvodDouble();
         
         if (*x >= *y) {
             printf("\nError: Lower limit (a) must be strictly less than upper limit (b)!\n\n");
@@ -79,20 +79,19 @@ void Step(int* k) {// Ввод количества делений
     char buffer[101];
     char* endptr;
     int val;
+	int j;
     system("cls");
     printf("Number of divisions.\n");
     printf("!--> Please enter the number 0 < n <10^5  <--!\n");
     printf("Please enter the  integer number of divisions(number bigger than 0: \n");
     while (1) {
         printf("-> Enter the number of divisions: ");
-        fgets(buffer, sizeof(buffer), stdin);
-        val = strtol(buffer, &endptr, 10);
-        while (*endptr == ' ' || *endptr == '\t' || *endptr == '\n' || *endptr == '\r') {
-            endptr++;
-        }
-        if (!valid_endptr(buffer,endptr) || val>100000) {
-            printf("Error! Please enter the valid integer number.\n");//<-Переделать эту часть в виде функции, чтобы было меньше повторяющегося кода 
-                                                                      //+ задать ограничения для пределов интегрирования и кол-ва делений
+        fgets(buffer, sizeof(buffer), stdin)//Вводим строку
+        val = strtol(buffer, &endptr, 10);//Преобразуем в целочисленный тип данных
+        j=valid_endptr(buffer,endptr);//Проверяем положение указателя
+        if (!j || val>100000 || val <=0) {//Проверка правильности ввода
+            printf("Error! Please enter the valid integer number.\n"); 
+                                                                      
         }
         else {
             *k = val; break;
@@ -148,21 +147,21 @@ void Definition_Of_Errors(double lima,double limb) {//Нахождение аб�
         ch = getch();
     } while (ch != 13);
 }
-void menu_to_scr() {//Функция для вывода меню
+void menu_to_scr(const char points[][40], int col) {//Функция для вывода меню
     int i;
-    system("cls");
-    printf("|| Lower limit: %.4lf || Upper limit: %.4lf ||\n", a, b);
-    printf("|| Number of divisions: %d || Root: %.4lf ||\n\n", n, koren);
     for (i = 0; i < N; i++) {
-        if (i == punkt) {
-            printf("--> %s <--\n",menu[i]);
+        if (i == col) {
+            printf("--> %s <--\n",points[i]);
         }
-        else printf("%s\n",menu[i]);
+        else printf("%s\n",points[i]);
     }
 }
 int main() {
     do{
-        menu_to_scr();
+        system("cls");
+        printf("|| Lower limit: %.4lf || Upper limit: %.4lf ||\n", a, b);
+        printf("|| Number of divisions: %d || Root: %.4lf ||\n\n", n, koren);
+        menu_to_scr(menu,punkt);
         ch = getch();
         if (ch == 0 || ch==224) {
             ch = getch();
@@ -208,7 +207,10 @@ int main() {
                     ch = 27;
                     break;
                 default:
-                    menu_to_scr();
+                    system("cls");
+                    printf("|| Lower limit: %.4lf || Upper limit: %.4lf ||\n", a, b);
+                    printf("|| Number of divisions: %d || Root: %.4lf ||\n\n", n, koren);
+                    menu_to_scr(menu,punkt);
                 }
             }
         } while (ch != 27);
