@@ -85,7 +85,7 @@ void Step(int* k) {// Ввод количества делений
     printf("Please enter the  integer number of divisions(number bigger than 0: \n");
     while (1) {
         printf("-> Enter the number of divisions: ");
-        fgets(buffer, sizeof(buffer), stdin)//Вводим строку
+        fgets(buffer, sizeof(buffer), stdin);//Вводим строку
         val = strtol(buffer, &endptr, 10);//Преобразуем в целочисленный тип данных
         j=valid_endptr(buffer,endptr);//Проверяем положение указателя
         if (!j || val>100000 || val <=0) {//Проверка правильности ввода
